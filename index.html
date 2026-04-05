@@ -1273,14 +1273,22 @@ async function loadAdminEditPlayers() {
   if (users.length > 0) await loadEditCounts(users[0].uid);
 }
 async function loadEditCounts(uid) {
-  const hist = await getHistory(uid);
+  const [hist, cp] = await Promise.all([getHistory(uid), getCuckpoints(uid)]);
   document.getElementById('admin-edit-counts').innerHTML = ROLES.map(r => `
     <div class="admin-count-row">
       <div class="admin-count-label">${r.label}</div>
       <input type="number" class="admin-count-input" data-role="${r.id}"
              value="${hist[r.id] || 0}" min="0" />
     </div>
-  `).join('');
+  `).join('') + `
+    <div class="admin-count-row" style="margin-top:.5rem;border-top:1px solid var(--border2);padding-top:.75rem;">
+      <div class="admin-count-label" style="display:flex;align-items:center;gap:.4rem;">
+        <img src="cuckp.svg" style="width:1em;height:1em;"> Points
+      </div>
+      <input type="number" class="admin-count-input" id="admin-cuck-input"
+             value="${cp}" min="0" />
+    </div>
+  `;
 }
 async function loadAdminGameHistory() {
   const games = await fbGet(`${ROOT}/games`);
@@ -1458,13 +1466,21 @@ document.getElementById('btn-admin-log-commit').addEventListener('click', async 
 document.getElementById('btn-admin-save').addEventListener('click', async () => {
   const uid = document.getElementById('admin-edit-player').value;
   if (!uid) { showErr('admin-edit-err','Select a player.'); return; }
-  for (const input of document.querySelectorAll('.admin-count-input')) {
+  for (const input of document.querySelectorAll('.admin-count-input[data-role]')) {
     await fbSet(`${ROOT}/history/${uid}/${input.dataset.role}`,
       Math.max(0, parseInt(input.value)||0));
   }
+  const cpInput = document.getElementById('admin-cuck-input');
+  if (cpInput) {
+    await fbSet(`${ROOT}/cuckpoints/${uid}`, Math.max(0, parseInt(cpInput.value)||0));
+  }
   showErr('admin-edit-err','');
-  toast('History saved');
-  if (uid === me.uid) renderHistory(await getHistory(me.uid));
+  toast('Changes saved');
+  if (uid === me.uid) {
+    renderHistory(await getHistory(me.uid));
+    const cpEl = document.getElementById('home-cuck-display');
+    if (cpEl) cpEl.textContent = await getCuckpoints(me.uid);
+  }
 });
 document.getElementById('btn-admin-clear').addEventListener('click', async () => {
   const uid = document.getElementById('admin-edit-player').value;
