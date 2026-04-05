@@ -3,1228 +3,733 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IMPERIAL MANDATE</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<title>Mid or Feed</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
 <style>
 :root {
-  --bg:      #070410;
-  --bg2:     #030208;
-  --s1:      #1c1038;
-  --s2:      #261848;
-  --border:  #381c5c;
-  --border2: #4e2880;
-  --text:    #dfd4f2;
-  --text2:   #7a58a0;
-  --text3:   #3c2460;
-  --amber:   #c0186c;
-  --amber2:  #e040a0;
-  --brick:   #881428;
+  --bg:       #000000;
+  --bg2:      #0d0d0d;
+  --card:     #111111;
+  --card2:    #181818;
+  --border:   #222222;
+  --border2:  #2a2a2a;
+  --blue:     #2563eb;
+  --blue-h:   #1d4ed8;
+  --blue-l:   #3b82f6;
+  --blue-dim: #1e3a6e;
+  --gold:     #f59e0b;
+  --gold-h:   #d97706;
+  --gold-l:   #fbbf24;
+  --gold-dim: #422006;
+  --text:     #f1f5f9;
+  --text2:    #94a3b8;
+  --text3:    #475569;
+  --red:      #ef4444;
+  --red-dim:  #3b0e0e;
+  --green:    #22c55e;
 }
-*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
-html,body { height:100%; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
 body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:'Space Grotesk',sans-serif;
-  font-size:14px;
-  line-height:1.5;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
-/* grain */
-body::after {
-  content:'';
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:9999;
-  opacity:.055;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode:overlay;
-}
-.hidden { display:none !important; }
-input,select {
-  background:var(--s1);
-  border:1px solid var(--border2);
-  color:var(--text);
-  font-family:'Space Grotesk',sans-serif;
-  font-size:.88rem;
-  padding:.6rem .9rem;
-  outline:none;
-  width:100%;
-  transition:border-color .15s;
-  border-radius:0;
-  -webkit-appearance:none;
-}
-input:focus,select:focus { border-color:var(--amber); }
-input::placeholder { color:var(--text3); }
-button { font-family:'Space Grotesk',sans-serif; cursor:pointer; border:none; outline:none; transition:all .15s; border-radius:0; }
+.hidden { display: none !important; }
 
-/* ── TOPBAR ── */
-.topbar {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:.75rem 2rem;
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  background:var(--bg);
-  z-index:100;
-  min-height:48px;
+/* ── SHARED ── */
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  height: 56px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-shrink: 0;
 }
-.tb-logo {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:.95rem;
-  letter-spacing:.08em;
-  line-height:1;
-  color:var(--amber);
+.nav-brand {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
-.tb-right { display:flex; align-items:center; gap:.75rem; }
-.tb-user {
-  font-size:.65rem;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  color:var(--text2);
+.nav-right { display: flex; align-items: center; gap: .75rem; }
+.nav-user { font-size: .8rem; color: var(--text2); }
+.btn { display: inline-flex; align-items: center; gap: .4rem; font-family: inherit; font-size: .8rem; font-weight: 500; cursor: pointer; border: none; border-radius: 6px; padding: .45rem .9rem; transition: all .15s; }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-h); }
+.btn-primary:disabled { opacity: .4; cursor: not-allowed; }
+.btn-secondary { background: var(--card2); color: var(--text); border: 1px solid var(--border2); }
+.btn-secondary:hover { border-color: var(--blue-l); color: var(--blue-l); }
+.btn-gold { background: var(--gold); color: #000; font-weight: 600; }
+.btn-gold:hover { background: var(--gold-h); }
+.btn-danger { background: transparent; color: var(--red); border: 1px solid var(--red-dim); }
+.btn-danger:hover { background: var(--red-dim); }
+.btn-ghost-nav { background: transparent; color: var(--text2); border: 1px solid var(--border2); font-size: .75rem; }
+.btn-ghost-nav:hover { color: var(--text); border-color: var(--text3); }
+.btn-lg { padding: .65rem 1.4rem; font-size: .9rem; }
+.btn-full { width: 100%; justify-content: center; }
+input, select {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: .85rem;
+  padding: .55rem .75rem;
+  border-radius: 6px;
+  outline: none;
+  width: 100%;
+  transition: border-color .15s;
+  -webkit-appearance: none;
 }
-.btn-ghost {
-  background:none;
-  border:1px solid var(--border2);
-  color:var(--text3);
-  font-size:.6rem;
-  font-weight:700;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  padding:.3rem .7rem;
-}
-.btn-ghost:hover { border-color:var(--text2); color:var(--text2); }
+input:focus, select:focus { border-color: var(--blue); }
+input::placeholder { color: var(--text3); }
+label { font-size: .75rem; font-weight: 500; color: var(--text2); display: block; margin-bottom: .3rem; }
+.form-group { display: flex; flex-direction: column; gap: .25rem; }
+.err-msg { font-size: .75rem; color: var(--red); min-height: 1.1em; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; }
+.section-label { font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); }
+.badge { display: inline-flex; align-items: center; font-size: .7rem; font-weight: 600; padding: .2rem .55rem; border-radius: 999px; }
+.badge-gold { background: var(--gold-dim); color: var(--gold); }
+.badge-blue { background: var(--blue-dim); color: var(--blue-l); }
+.badge-red  { background: var(--red-dim);  color: var(--red); }
+.badge-green { background: #052e16; color: var(--green); }
 
 /* ── AUTH ── */
 #s-auth {
-  min-height:100vh;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  overflow:hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 2rem 1rem;
 }
-@media (max-width:640px) {
-  #s-auth { grid-template-columns:1fr; }
-  .auth-brand { min-height:40vh; }
-}
-.auth-brand {
-  position:relative;
-  border-right:1px solid var(--border);
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  padding:3rem;
-  background:var(--bg2);
-  overflow:hidden;
-}
-.auth-brand-ghost {
-  position:absolute;
-  font-family:'Bebas Neue',sans-serif;
-  font-size:28vw;
-  color:rgba(255,255,255,.025);
-  top:-.05em;
-  left:-.04em;
-  line-height:.9;
-  pointer-events:none;
-  user-select:none;
-  letter-spacing:-.03em;
-  white-space:nowrap;
+.auth-box {
+  width: 100%;
+  max-width: 380px;
 }
 .auth-logo {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(2.8rem,6.5vw,5.5rem);
-  line-height:.85;
-  letter-spacing:-.01em;
-  position:relative;
-  z-index:1;
+  text-align: center;
+  margin-bottom: 2rem;
 }
-.auth-logo-out { display:block; color:var(--amber); }
-.auth-brand-rule {
-  width:2.5rem;
-  height:1px;
-  background:var(--border2);
-  margin:1.5rem 0 1rem;
-  position:relative;
-  z-index:1;
+.auth-logo-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -.01em;
 }
-.auth-brand-desc {
-  font-size:.6rem;
-  letter-spacing:.28em;
-  text-transform:uppercase;
-  color:var(--text2);
-  position:relative;
-  z-index:1;
-  line-height:2;
+.auth-logo-sub {
+  font-size: .75rem;
+  color: var(--text3);
+  margin-top: .2rem;
 }
-
-.auth-form-side {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:3rem 2rem;
-  background:var(--bg);
+.auth-logo-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--gold) 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin: 0 auto .75rem;
 }
-.auth-form-inner { width:100%; max-width:300px; }
-.auth-eyebrow {
-  font-size:.58rem;
-  letter-spacing:.3em;
-  text-transform:uppercase;
-  color:var(--text3);
-  margin-bottom:2.5rem;
-}
+.auth-card { padding: 1.75rem; }
 .auth-tabs {
-  display:flex;
-  align-items:baseline;
-  gap:1.5rem;
-  margin-bottom:2rem;
-  border-bottom:1px solid var(--border);
-  padding-bottom:.75rem;
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.5rem;
+  background: var(--bg2);
+  border-radius: 6px;
+  padding: 3px;
 }
 .auth-tab {
-  background:none;
-  border:none;
-  font-family:'Bebas Neue',sans-serif;
-  font-size:1.6rem;
-  letter-spacing:.05em;
-  color:var(--text3);
-  cursor:pointer;
-  padding:0;
-  transition:color .15s;
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text2);
+  font-size: .8rem;
+  font-weight: 500;
+  padding: .45rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all .15s;
+  font-family: inherit;
 }
-.auth-tab.active { color:var(--text); }
-.auth-tab:hover:not(.active) { color:var(--text2); }
-.auth-form { display:flex; flex-direction:column; gap:.65rem; }
-.auth-field-label {
-  font-size:.55rem;
-  letter-spacing:.22em;
-  text-transform:uppercase;
-  color:var(--text3);
-  margin-bottom:.2rem;
-  display:block;
-}
-.auth-submit {
-  background:var(--amber);
-  color:var(--bg2);
-  font-family:'Bebas Neue',sans-serif;
-  font-size:1.2rem;
-  letter-spacing:.1em;
-  padding:.65rem 1.5rem;
-  margin-top:.5rem;
-  width:100%;
-  border:none;
-}
-.auth-submit:hover { background:var(--amber2); }
-.err-msg {
-  font-size:.68rem;
-  color:var(--brick);
-  letter-spacing:.05em;
-  min-height:1.2em;
-  margin-top:.6rem;
-}
+.auth-tab.active { background: var(--card2); color: var(--text); }
+.auth-form { display: flex; flex-direction: column; gap: .85rem; }
 
 /* ── HOME ── */
-#s-home { min-height:100vh; display:flex; flex-direction:column; }
-.home-content { flex:1; display:flex; flex-direction:column; }
-.home-hero {
-  flex:1;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  min-height:calc(100vh - 48px - 80px);
-}
-@media (max-width:640px) {
-  .home-hero { grid-template-columns:1fr; min-height:auto; }
-  .home-hero-left { border-right:none; border-bottom:1px solid var(--border); }
-}
-.home-hero-left {
-  padding:3rem;
-  border-right:1px solid var(--border);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  position:relative;
-  overflow:hidden;
-}
-.home-hero-left-bg {
-  position:absolute;
-  bottom:-.1em;
-  right:-.05em;
-  font-family:'Bebas Neue',sans-serif;
-  font-size:32vw;
-  color:rgba(255,255,255,.015);
-  line-height:.8;
-  pointer-events:none;
-  user-select:none;
-  letter-spacing:-.05em;
-}
-.home-title {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(4.5rem,12vw,10rem);
-  line-height:.85;
-  letter-spacing:-.02em;
-  position:relative;
-  z-index:1;
-}
-.home-title-em { display:block; color:var(--amber); }
-.home-desc {
-  font-size:.62rem;
-  color:var(--text2);
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  line-height:2;
-  position:relative;
-  z-index:1;
-}
+#s-home { background: var(--bg); }
+.home-body { flex: 1; padding: 2rem 1.5rem; max-width: 960px; margin: 0 auto; width: 100%; }
+.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+@media (max-width: 640px) { .home-grid { grid-template-columns: 1fr; } }
+.home-card { padding: 1.5rem; }
+.home-card-title { font-size: 1rem; font-weight: 600; margin-bottom: .25rem; }
+.home-card-desc { font-size: .8rem; color: var(--text2); margin-bottom: 1.25rem; }
 
-.home-hero-right {
-  display:flex;
-  flex-direction:column;
+/* lobbies */
+.lobby-list { display: flex; flex-direction: column; gap: .5rem; margin-top: .75rem; }
+.lobby-empty { font-size: .8rem; color: var(--text3); padding: .75rem 0; }
+.lobby-item {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .65rem .85rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color .15s;
 }
-.home-action-block {
-  flex:1;
-  padding:2.5rem 3rem;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  position:relative;
-}
-.home-action-block + .home-action-block {
-  border-top:1px solid var(--border);
-}
-.hab-num {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:6rem;
-  line-height:1;
-  color:var(--text3);
-  margin-bottom:.25rem;
-  letter-spacing:-.02em;
-}
-.hab-cta {
-  background:none;
-  border:none;
-  color:var(--text);
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(2rem,5vw,3.25rem);
-  letter-spacing:.04em;
-  text-align:left;
-  padding:0;
-  line-height:1;
-  cursor:pointer;
-  display:block;
-  transition:color .15s;
-}
-.hab-cta:hover { color:var(--amber); }
-.hab-desc {
-  margin-top:.5rem;
-  font-size:.58rem;
-  color:var(--text3);
-  letter-spacing:.18em;
-  text-transform:uppercase;
-}
-.join-row { display:flex; gap:0; margin-top:.25rem; }
-.join-row input {
-  font-family:'Space Mono',monospace;
-  font-size:1.4rem;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  text-align:center;
-  border-right:none;
-  flex:1;
-}
-.join-row input:focus { border-color:var(--amber); }
-.btn-join {
-  background:none;
-  border:1px solid var(--border2);
-  color:var(--amber);
-  font-family:'Bebas Neue',sans-serif;
-  font-size:1.25rem;
-  letter-spacing:.08em;
-  padding:.5rem 1.25rem;
-  flex-shrink:0;
-  cursor:pointer;
-  white-space:nowrap;
-}
-.btn-join:hover { background:var(--amber); color:var(--bg2); }
+.lobby-item:hover { border-color: var(--blue-dim); }
+.lobby-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.lobby-name { font-size: .85rem; font-weight: 500; flex: 1; }
+.lobby-count { font-size: .75rem; color: var(--text2); }
 
-.home-history-strip {
-  border-top:1px solid var(--border);
-  padding:1.25rem 3rem 1.5rem;
-  background:var(--bg2);
-}
-.hhs-label {
-  font-size:.55rem;
-  letter-spacing:.28em;
-  text-transform:uppercase;
-  color:var(--text3);
-  margin-bottom:1rem;
-}
-#history-display { display:flex; gap:0; }
-.hhs-role {
-  flex:1;
-  padding:.6rem .75rem;
-  border-right:1px solid var(--border);
-}
-.hhs-role:first-child { padding-left:0; }
-.hhs-role:last-child { border-right:none; }
-.hhs-role-name {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:1.1rem;
-  letter-spacing:.06em;
-  color:var(--text2);
-}
-.hhs-bar-wrap {
-  height:1px;
-  background:var(--border2);
-  margin:.4rem 0 .3rem;
-  overflow:hidden;
-}
-.hhs-bar-fill { height:100%; background:var(--amber); }
-.hhs-role-count {
-  font-size:.55rem;
-  color:var(--text3);
-  letter-spacing:.08em;
-  font-family:'Space Mono',monospace;
-}
+/* history strip */
+.history-card { padding: 1.5rem; }
+.history-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.history-bars { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
+.history-bar-item { display: flex; flex-direction: column; align-items: center; gap: .35rem; }
+.history-bar-label { font-size: .65rem; font-weight: 600; letter-spacing: .06em; color: var(--text2); }
+.history-bar-track { width: 100%; height: 48px; background: var(--bg2); border-radius: 4px; display: flex; align-items: flex-end; overflow: hidden; }
+.history-bar-fill { width: 100%; background: var(--blue); border-radius: 4px; transition: height .3s; min-height: 2px; }
+.history-bar-count { font-size: .7rem; font-weight: 600; color: var(--text2); font-variant-numeric: tabular-nums; }
+
+/* cuck strip */
+.cuck-card { padding: 1.25rem 1.5rem; background: var(--gold-dim); border-color: rgba(245,158,11,.2); }
+.cuck-label { font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: .15rem; }
+.cuck-value { font-size: 1.5rem; font-weight: 700; color: var(--gold-l); }
+.cuck-desc { font-size: .75rem; color: #92400e; margin-top: .1rem; }
 
 /* ── WAIT ── */
-#s-wait { min-height:100vh; display:flex; flex-direction:column; }
-.wait-main { flex:1; display:flex; flex-direction:column; }
-.wait-billboard {
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:3rem 2rem;
-  border-bottom:1px solid var(--border);
-  position:relative;
-  overflow:hidden;
-}
-.wb-label {
-  font-size:.58rem;
-  letter-spacing:.3em;
-  text-transform:uppercase;
-  color:var(--text3);
-  margin-bottom:1.5rem;
-}
-.wb-code {
-  font-family:'Space Mono',monospace;
-  font-size:clamp(4rem,16vw,13rem);
-  line-height:1;
-  letter-spacing:.18em;
-  color:var(--amber);
-  text-align:center;
-}
-.wb-note {
-  font-size:.58rem;
-  letter-spacing:.25em;
-  text-transform:uppercase;
-  color:var(--text3);
-  margin-top:1.5rem;
-}
-.wait-lower {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-}
-@media (max-width:640px) {
-  .wait-lower { grid-template-columns:1fr; }
-  .wait-players-col { border-right:none; border-bottom:1px solid var(--border); }
-}
-.wait-players-col {
-  padding:1.75rem 2rem;
-  border-right:1px solid var(--border);
-}
-.wait-controls-col {
-  padding:1.75rem 2rem;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:1rem;
-}
-.wait-section-label {
-  font-size:.55rem;
-  letter-spacing:.28em;
-  text-transform:uppercase;
-  color:var(--text3);
-  margin-bottom:1rem;
-}
+#s-wait { background: var(--bg); }
+.wait-body { flex: 1; padding: 2rem 1.5rem; max-width: 700px; margin: 0 auto; width: 100%; }
+.wait-header-block { margin-bottom: 2rem; }
+.wait-lobby-title { font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; margin-bottom: .25rem; }
+.wait-lobby-sub { font-size: .82rem; color: var(--text2); }
+.wait-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+@media (max-width: 580px) { .wait-grid { grid-template-columns: 1fr; } }
+.wait-players-card { padding: 1.25rem; }
 .wait-player-row {
-  display:flex;
-  align-items:center;
-  gap:.75rem;
-  padding:.65rem 0;
-  border-bottom:1px solid var(--border);
-  animation:fadeIn .3s ease;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--border);
 }
-@keyframes fadeIn {
-  from { opacity:0; transform:translateY(5px); }
-  to   { opacity:1; transform:translateY(0); }
+.wait-player-row:last-child { border-bottom: none; }
+.wait-player-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--blue-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--blue-l);
+  flex-shrink: 0;
 }
-.wp-dot {
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:var(--border2);
-  flex-shrink:0;
-}
-.wp-name { font-size:.85rem; font-weight:500; flex:1; }
-.wp-tag {
-  font-size:.55rem;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-}
-.wp-tag-you { color:var(--text3); }
-.wp-tag-host { color:var(--amber); }
-.btn-start {
-  background:none;
-  border:1px solid var(--border2);
-  color:var(--text);
-  font-family:'Bebas Neue',sans-serif;
-  font-size:1.6rem;
-  letter-spacing:.08em;
-  padding:.6rem 1.5rem;
-  align-self:flex-start;
-  cursor:pointer;
-  transition:all .15s;
-}
-.btn-start:hover { border-color:var(--amber); color:var(--amber); }
-.btn-start:disabled { opacity:.25; cursor:not-allowed; }
-.btn-start:disabled:hover { border-color:var(--border2); color:var(--text); }
-.wait-note {
-  font-size:.58rem;
-  color:var(--text3);
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  line-height:1.8;
-}
-.wait-guest-status {
-  font-size:.62rem;
-  color:var(--text2);
-  letter-spacing:.18em;
-  text-transform:uppercase;
-}
-.wait-guest-status span { animation:pulse 2s ease-in-out infinite; display:inline-block; }
+.wait-player-name { font-size: .85rem; font-weight: 500; flex: 1; }
+.wait-cuck-badge { font-size: .68rem; font-weight: 600; color: var(--gold); background: var(--gold-dim); border-radius: 4px; padding: .1rem .4rem; flex-shrink: 0; }
+.wait-controls-card { padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem; }
+.wait-controls-title { font-size: .95rem; font-weight: 600; margin-bottom: .25rem; }
+.wait-controls-desc { font-size: .78rem; color: var(--text2); }
+.wait-guest-msg { font-size: .82rem; color: var(--text2); display: flex; align-items: center; gap: .5rem; }
+.pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue-l); animation: pulse 2s ease-in-out infinite; flex-shrink: 0; }
 @keyframes pulse { 0%,100%{opacity:.3} 50%{opacity:1} }
 
 /* ── RANK ── */
-#s-rank { min-height:100vh; display:flex; flex-direction:column; }
-.rank-eyebar {
-  padding:.5rem 2rem;
-  border-bottom:1px solid var(--border);
-  background:var(--bg2);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:1rem;
+#s-rank { background: var(--bg); }
+.rank-body { flex: 1; padding: 2rem 1.5rem; max-width: 600px; margin: 0 auto; width: 100%; }
+.rank-header { margin-bottom: 1.5rem; }
+.rank-title { font-size: 1.3rem; font-weight: 700; margin-bottom: .3rem; }
+.rank-subtitle { font-size: .8rem; color: var(--text2); }
+.rank-info-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .6rem .85rem;
+  background: var(--blue-dim);
+  border-radius: 6px;
+  margin-bottom: 1.25rem;
+  font-size: .75rem;
+  color: var(--blue-l);
 }
-.rank-eyebar-left {
-  font-size:.55rem;
-  letter-spacing:.25em;
-  text-transform:uppercase;
-  color:var(--text3);
-}
-.rank-eyebar-right {
-  font-size:.55rem;
-  letter-spacing:.25em;
-  text-transform:uppercase;
-  color:var(--text3);
-}
-#rank-list {
-  flex:1;
-  display:flex;
-  flex-direction:column;
-}
+.role-list { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.5rem; }
 .role-card {
-  display:flex;
-  align-items:center;
-  gap:2rem;
-  padding:1.5rem 2rem;
-  border-bottom:1px solid var(--border);
-  cursor:grab;
-  user-select:none;
-  transition:background .12s;
-  position:relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .9rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: grab;
+  user-select: none;
+  transition: border-color .12s, background .12s;
 }
-.role-card:active { cursor:grabbing; }
-.role-card:first-child { border-top:1px solid var(--border); }
-.role-card:hover { background:rgba(255,255,255,.015); }
-.role-card.sortable-ghost { opacity:.2; background:var(--bg2); }
-.role-card.sortable-chosen { background:var(--s1); }
-.rc-num {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(3rem,7vw,5rem);
-  line-height:1;
-  color:var(--text3);
-  min-width:clamp(2.5rem,5vw,4.5rem);
-  font-feature-settings:"tnum";
-  flex-shrink:0;
-  transition:color .2s;
+.role-card:first-child { border-color: var(--gold); }
+.role-card:hover { border-color: var(--border2); background: var(--card2); }
+.role-card:active { cursor: grabbing; }
+.role-card.sortable-ghost { opacity: .25; }
+.role-card.sortable-chosen { background: var(--card2); border-color: var(--blue); }
+.rc-rank {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--text3);
+  flex-shrink: 0;
+  transition: all .12s;
 }
-.role-card:first-child .rc-num { color:var(--amber); }
-.rc-name {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(2rem,5vw,3.75rem);
-  letter-spacing:.04em;
-  line-height:1;
-  flex:1;
-}
-.rc-drag {
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-  padding:.5rem;
-  opacity:.15;
-  flex-shrink:0;
-  transition:opacity .15s;
-}
-.role-card:hover .rc-drag { opacity:.4; }
-.rc-drag span {
-  display:block;
-  width:20px;
-  height:1.5px;
-  background:var(--text);
-}
-
-.rank-footer {
-  padding:1rem 2rem;
-  border-top:1px solid var(--border);
-  background:var(--bg);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:1.5rem;
-}
-.btn-rank-submit {
-  background:var(--amber);
-  color:var(--bg2);
-  font-family:'Bebas Neue',sans-serif;
-  font-size:1.4rem;
-  letter-spacing:.1em;
-  padding:.55rem 2rem;
-  border:none;
-  cursor:pointer;
-  transition:background .15s;
-}
-.btn-rank-submit:hover { background:var(--amber2); }
-.btn-rank-submit:disabled { opacity:.25; cursor:not-allowed; }
-.rank-submitted-note {
-  display:flex;
-  align-items:center;
-  gap:1rem;
-  font-size:.62rem;
-  color:var(--amber);
-  letter-spacing:.18em;
-  text-transform:uppercase;
-}
-#rank-wait-count {
-  color:var(--text2);
-  font-family:'Space Mono',monospace;
-  font-size:.6rem;
-}
+.role-card:first-child .rc-rank { background: var(--gold-dim); color: var(--gold); }
+.rc-name { font-size: .9rem; font-weight: 600; flex: 1; }
+.rc-handle { display: flex; flex-direction: column; gap: 3px; opacity: .3; }
+.rc-handle span { display: block; width: 16px; height: 1.5px; background: var(--text); border-radius: 1px; }
+.role-card:hover .rc-handle { opacity: .6; }
+.rank-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.rank-submitted-info { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: var(--green); }
 
 /* ── RESULTS ── */
-#s-results { min-height:100vh; display:flex; flex-direction:column; }
-.results-body {
-  flex:1;
-  padding:3rem 2rem 4rem;
-  max-width:900px;
-  margin:0 auto;
-  width:100%;
+#s-results { background: var(--bg); }
+.results-body { flex: 1; padding: 2rem 1.5rem; max-width: 720px; margin: 0 auto; width: 100%; }
+.results-header { margin-bottom: 2rem; }
+.results-title { font-size: 1.5rem; font-weight: 700; margin-bottom: .25rem; }
+.results-subtitle { font-size: .82rem; color: var(--text2); }
+.result-cards { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 2rem; }
+.result-card {
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: slideIn .35s ease both;
 }
-.results-title-block { margin-bottom:3rem; }
-.results-pre {
-  font-size:.58rem;
-  letter-spacing:.3em;
-  text-transform:uppercase;
-  color:var(--text3);
-  margin-bottom:.5rem;
+@keyframes slideIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.rc-role-badge {
+  min-width: 70px;
+  padding: .3rem .6rem;
+  background: var(--blue-dim);
+  border-radius: 6px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--blue-l);
+  text-align: center;
+  flex-shrink: 0;
 }
-.results-verdict {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(5rem,16vw,11rem);
-  line-height:.85;
-  letter-spacing:-.02em;
-}
-.results-verdict em {
-  font-style:normal;
-  color:var(--amber);
-}
+.rc-info { flex: 1; }
+.rc-player-name { font-size: .9rem; font-weight: 600; }
+.rc-pref { font-size: .72rem; color: var(--text3); margin-top: .1rem; }
+.rc-you-tag { font-size: .68rem; font-weight: 600; color: var(--gold); background: var(--gold-dim); padding: .15rem .45rem; border-radius: 4px; }
+.rc-cuck-changes { font-size: .72rem; color: var(--text3); margin-top: .2rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+.cc-gain { color: var(--red); }
+.cc-spend { color: var(--text3); }
+.cc-total { color: var(--text2); }
 
-/* result strips */
-#results-strips { margin-bottom:3rem; }
-.result-strip {
-  padding:2rem 0;
-  border-bottom:1px solid var(--border);
-  animation:fadeSlide .4s ease both;
-}
-.result-strip:first-child { border-top:1px solid var(--border); }
-@keyframes fadeSlide {
-  from { opacity:0; transform:translateY(10px); }
-  to   { opacity:1; transform:translateY(0); }
-}
-.rs-role {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(3rem,9vw,6.5rem);
-  line-height:.85;
-  letter-spacing:.02em;
-  margin-bottom:.5rem;
-}
-.rs-meta {
-  display:flex;
-  align-items:center;
-  gap:.6rem;
-  font-size:.62rem;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-}
-.rs-name { color:var(--text); font-weight:700; }
-.rs-pref { color:var(--text3); }
-.rs-you { color:var(--amber); }
-
-/* adjust section */
-.results-adjust-section {
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  padding:1.5rem 0;
-  margin-bottom:1.5rem;
-}
-.results-adjust-title {
-  font-size:.55rem;
-  font-weight:700;
-  letter-spacing:.28em;
-  text-transform:uppercase;
-  color:var(--text3);
-  margin-bottom:1.25rem;
-}
+.adjust-section { margin-bottom: 1.5rem; }
+.adjust-section-title { font-size: .8rem; font-weight: 600; color: var(--text2); margin-bottom: .75rem; }
 .adjust-row {
-  display:flex;
-  align-items:center;
-  gap:1.25rem;
-  padding:.45rem 0;
-  border-bottom:1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--border);
 }
-.adjust-row:last-child { border-bottom:none; }
-.adjust-name {
-  font-size:.8rem;
-  font-weight:500;
-  min-width:110px;
-  color:var(--text2);
-}
-.adjust-arrow { color:var(--text3); font-size:.9rem; }
-.adjust-select {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:1.1rem;
-  letter-spacing:.06em;
-  padding:.35rem .6rem;
-  background:var(--s1);
-  border-color:var(--border2);
-  width:auto;
-  min-width:140px;
-  cursor:pointer;
-}
-
-.btn-lock {
-  font-family:'Bebas Neue',sans-serif;
-  background:none;
-  border:1px solid var(--text3);
-  color:var(--text2);
-  font-size:2rem;
-  letter-spacing:.1em;
-  padding:.6rem 2.5rem;
-  width:100%;
-  cursor:pointer;
-  transition:all .15s;
-}
-.btn-lock:hover { border-color:var(--amber); color:var(--amber); }
-
-.locked-banner {
-  padding:2.5rem 0;
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-}
-.locked-banner-title {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(3rem,10vw,7rem);
-  line-height:.9;
-  letter-spacing:-.01em;
-  color:var(--amber);
-  margin-bottom:.4rem;
-}
-.locked-banner-sub {
-  font-size:.6rem;
-  color:var(--text3);
-  letter-spacing:.22em;
-  text-transform:uppercase;
-}
-.btn-go-home {
-  background:none;
-  border:none;
-  color:var(--text3);
-  font-size:.6rem;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  padding:.75rem 0;
-  cursor:pointer;
-  transition:color .15s;
-  display:block;
-  margin-top:1.5rem;
-}
-.btn-go-home:hover { color:var(--text2); }
-
-/* rankings reveal */
-details { margin-top:2.5rem; }
+.adjust-row:last-child { border-bottom: none; }
+.adjust-name { font-size: .85rem; font-weight: 500; min-width: 120px; }
+.adjust-arrow { color: var(--text3); }
+.adjust-select { width: auto; min-width: 150px; }
+.locked-card { padding: 1.5rem; margin-bottom: 1.5rem; background: var(--blue-dim); border-color: rgba(37,99,235,.3); }
+.locked-title { font-size: 1.1rem; font-weight: 700; color: var(--blue-l); margin-bottom: .2rem; }
+.locked-sub { font-size: .78rem; color: var(--text2); margin-bottom: 1rem; }
+.locked-actions { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+details { margin-top: 1.5rem; }
 summary {
-  font-size:.55rem;
-  letter-spacing:.25em;
-  text-transform:uppercase;
-  color:var(--text3);
-  cursor:pointer;
-  padding:.5rem 0;
-  border-top:1px solid var(--border);
-  list-style:none;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  transition:color .15s;
-  outline:none;
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--text3);
+  cursor: pointer;
+  padding: .6rem .85rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: color .15s;
+  outline: none;
 }
-summary:hover { color:var(--text2); }
-summary::-webkit-details-marker { display:none; }
-.ranking-table { width:100%; border-collapse:collapse; margin-top:.5rem; }
-.ranking-table th,.ranking-table td {
-  padding:.55rem .75rem;
-  text-align:left;
-  font-size:.68rem;
-  border-bottom:1px solid var(--border);
-}
-.ranking-table th {
-  font-size:.55rem;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--text3);
-  font-weight:700;
-  background:var(--bg2);
-}
-.ranking-table td { background:var(--s1); }
-.ranking-table tr:last-child td { border-bottom:none; }
-.rank-cell-1 { color:var(--amber); font-weight:700; }
-.rank-cell-2 { color:var(--text); }
-.rank-cell-other { color:var(--text3); }
+summary:hover { color: var(--text2); }
+summary::-webkit-details-marker { display: none; }
+details[open] summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: none; }
+.ranking-table { width: 100%; border-collapse: collapse; }
+.ranking-table th, .ranking-table td { padding: .5rem .75rem; text-align: left; font-size: .78rem; border-bottom: 1px solid var(--border); }
+.ranking-table th { font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text3); background: var(--bg2); }
+.ranking-table td { background: var(--card); }
+.ranking-table tr:last-child td { border-bottom: none; }
+.rank-cell-1 { color: var(--gold); font-weight: 700; }
+.rank-cell-2 { color: var(--text); }
+.rank-cell-other { color: var(--text3); }
 
 /* ── ADMIN OVERLAY ── */
 #s-admin {
-  position:fixed;
-  inset:0;
-  background:rgba(8,3,16,.92);
-  z-index:500;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:1.5rem;
-  backdrop-filter:blur(6px);
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  backdrop-filter: blur(4px);
 }
 .admin-panel {
-  background:var(--s1);
-  border:1px solid var(--border2);
-  width:100%;
-  max-width:540px;
-  max-height:90vh;
-  overflow-y:auto;
-  display:flex;
-  flex-direction:column;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 88vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
 }
 .admin-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:1.25rem 1.5rem;
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  background:var(--s1);
-  z-index:1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.4rem;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  z-index: 1;
+  border-radius: 12px 12px 0 0;
 }
-.admin-title {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:1.75rem;
-  letter-spacing:.08em;
-  color:var(--amber);
-}
-.admin-close {
-  background:none;
-  border:none;
-  color:var(--text2);
-  font-size:1.1rem;
-  cursor:pointer;
-  line-height:1;
-  padding:.25rem;
-  transition:color .15s;
-}
-.admin-close:hover { color:var(--text); }
+.admin-title { font-size: 1rem; font-weight: 700; }
+.admin-close { background: none; border: none; color: var(--text2); font-size: 1rem; cursor: pointer; padding: .2rem; border-radius: 4px; }
+.admin-close:hover { background: var(--border); color: var(--text); }
 .admin-tabs {
-  display:flex;
-  border-bottom:1px solid var(--border);
-  flex-shrink:0;
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  padding: 0 1.4rem;
+  gap: 1.5rem;
 }
 .admin-tab {
-  flex:1;
-  background:none;
-  border:none;
-  color:var(--text2);
-  font-size:.58rem;
-  font-weight:700;
-  letter-spacing:.22em;
-  text-transform:uppercase;
-  padding:.75rem;
-  cursor:pointer;
-  border-bottom:2px solid transparent;
-  margin-bottom:-1px;
-  transition:all .15s;
+  background: none;
+  border: none;
+  color: var(--text2);
+  font-size: .78rem;
+  font-weight: 500;
+  padding: .75rem 0;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all .15s;
+  font-family: inherit;
 }
-.admin-tab.active { color:var(--amber); border-bottom-color:var(--amber); }
-.admin-tab:hover:not(.active) { color:var(--text); }
-.admin-content { padding:1.5rem; }
-.admin-note {
-  font-size:.58rem;
-  color:var(--text3);
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  margin-bottom:1.25rem;
-  padding-bottom:.75rem;
-  border-bottom:1px solid var(--border);
-  line-height:1.8;
-}
-.admin-log-row {
-  display:flex;
-  align-items:center;
-  gap:1rem;
-  padding:.55rem 0;
-  border-bottom:1px solid var(--border);
-}
-.admin-log-row:last-of-type { border-bottom:none; margin-bottom:1rem; }
-.alr-role {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:1.15rem;
-  letter-spacing:.06em;
-  min-width:90px;
-  flex-shrink:0;
-}
-.alr-player { margin-bottom:0; font-size:.8rem; }
-.admin-commit-btn {
-  background:none;
-  border:1px solid var(--border2);
-  color:var(--text);
-  font-family:'Bebas Neue',sans-serif;
-  font-size:1.25rem;
-  letter-spacing:.1em;
-  padding:.6rem 1.5rem;
-  width:100%;
-  cursor:pointer;
-  transition:all .15s;
-  margin-top:.25rem;
-}
-.admin-commit-btn:hover { border-color:var(--amber); color:var(--amber); }
-.admin-player-sel {
-  margin-bottom:1.25rem;
-  font-family:'Bebas Neue',sans-serif;
-  font-size:1.1rem;
-  letter-spacing:.06em;
-}
-.admin-count-row {
-  display:flex;
-  align-items:center;
-  gap:1rem;
-  padding:.6rem 0;
-  border-bottom:1px solid var(--border);
-}
-.admin-count-row:last-of-type { border-bottom:none; margin-bottom:1rem; }
-.admin-count-label {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:1.15rem;
-  letter-spacing:.06em;
-  flex:1;
-}
-.admin-count-input {
-  width:68px;
-  text-align:center;
-  font-family:'Space Mono',monospace;
-  font-size:.9rem;
-  padding:.4rem .5rem;
-  flex-shrink:0;
-}
-.admin-clear-btn {
-  background:none;
-  border:1px solid var(--border);
-  color:var(--text3);
-  font-size:.58rem;
-  font-weight:700;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  padding:.35rem .85rem;
-  cursor:pointer;
-  transition:all .15s;
-  margin-top:.75rem;
-  width:100%;
-}
-.admin-clear-btn:hover { border-color:var(--brick); color:var(--brick); }
+.admin-tab.active { color: var(--blue-l); border-bottom-color: var(--blue); }
+.admin-tab:hover:not(.active) { color: var(--text); }
+.admin-content { padding: 1.4rem; display: flex; flex-direction: column; gap: .85rem; }
+.admin-note { font-size: .75rem; color: var(--text3); line-height: 1.6; padding-bottom: .75rem; border-bottom: 1px solid var(--border); }
+.admin-log-row { display: flex; align-items: center; gap: .75rem; padding: .45rem 0; border-bottom: 1px solid var(--border); }
+.admin-log-row:last-of-type { border-bottom: none; }
+.alr-role { font-size: .82rem; font-weight: 600; min-width: 95px; flex-shrink: 0; }
+.alr-player { font-size: .82rem; margin-bottom: 0; }
+.admin-count-row { display: flex; align-items: center; gap: .75rem; padding: .5rem 0; border-bottom: 1px solid var(--border); }
+.admin-count-row:last-of-type { border-bottom: none; }
+.admin-count-label { font-size: .85rem; font-weight: 500; flex: 1; }
+.admin-count-input { width: 72px; text-align: center; flex-shrink: 0; font-size: .85rem; }
+.admin-player-sel { font-size: .85rem; }
+.admin-game-entry { padding: .85rem 0; border-bottom: 1px solid var(--border); }
+.admin-game-entry:last-child { border-bottom: none; }
+.age-date { font-size: .7rem; color: var(--text3); margin-bottom: .4rem; font-variant-numeric: tabular-nums; }
+.age-roles { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .5rem; }
+.age-role-pill { font-size: .72rem; background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: .15rem .5rem; color: var(--text2); }
+.admin-history-empty { font-size: .8rem; color: var(--text3); }
 
-/* toast */
+/* ── TOAST ── */
 #toast {
-  position:fixed;
-  bottom:2rem;
-  left:50%;
-  transform:translateX(-50%) translateY(20px);
-  background:var(--s2);
-  border:1px solid var(--border2);
-  color:var(--text);
-  font-size:.7rem;
-  letter-spacing:.08em;
-  padding:.6rem 1.25rem;
-  opacity:0;
-  transition:all .25s;
-  z-index:8000;
-  pointer-events:none;
-  white-space:nowrap;
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-size: .8rem;
+  font-weight: 500;
+  padding: .55rem 1rem;
+  border-radius: 8px;
+  opacity: 0;
+  transition: all .22s;
+  z-index: 9000;
+  pointer-events: none;
+  white-space: nowrap;
 }
-#toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 
-<!-- ── AUTH ─────────────────────────────────────────────────────── -->
+<!-- ── AUTH ─────────────────────────────────────────────────────────── -->
 <div id="s-auth">
-  <div class="auth-brand">
-    <div class="auth-brand-ghost">I</div>
-    <div class="auth-logo">IMPERIAL<span class="auth-logo-out">MANDATE</span></div>
-    <div class="auth-brand-rule"></div>
-    <div class="auth-brand-desc">
-      blind role draft<br>
-      for the undecided
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">⚔</div>
+      <div class="auth-logo-title">Mid or Feed</div>
+      <div class="auth-logo-sub">Blind role draft for your group</div>
     </div>
-  </div>
-
-  <div class="auth-form-side">
-    <div class="auth-form-inner">
-      <div class="auth-eyebrow">/ imperial mandate</div>
-
+    <div class="card auth-card">
       <div class="auth-tabs">
         <button class="auth-tab active" data-tab="login">Sign In</button>
-        <button class="auth-tab" data-tab="reg">Register</button>
+        <button class="auth-tab" data-tab="reg">Create Account</button>
       </div>
-
       <div id="form-login" class="auth-form">
-        <div>
-          <label class="auth-field-label">Username</label>
-          <input id="login-user" placeholder="your handle" autocomplete="username" />
+        <div class="form-group">
+          <label>Username</label>
+          <input id="login-user" placeholder="your username" autocomplete="username" />
         </div>
-        <div>
-          <label class="auth-field-label">Password</label>
+        <div class="form-group">
+          <label>Password</label>
           <input id="login-pass" type="password" placeholder="••••••" autocomplete="current-password" />
         </div>
-        <button class="auth-submit" id="btn-login">Enter ↗</button>
+        <button class="btn btn-primary btn-lg btn-full" id="btn-login">Sign In</button>
       </div>
-
       <div id="form-reg" class="auth-form hidden">
-        <div>
-          <label class="auth-field-label">Display Name</label>
+        <div class="form-group">
+          <label>Display Name</label>
           <input id="reg-display" placeholder="how your crew sees you" />
         </div>
-        <div>
-          <label class="auth-field-label">Username</label>
+        <div class="form-group">
+          <label>Username</label>
           <input id="reg-user" placeholder="letters &amp; numbers only" autocomplete="username" />
         </div>
-        <div>
-          <label class="auth-field-label">Password</label>
-          <input id="reg-pass" type="password" placeholder="••••••" autocomplete="new-password" />
+        <div class="form-group">
+          <label>Password</label>
+          <input id="reg-pass" type="password" placeholder="6+ characters" autocomplete="new-password" />
         </div>
-        <button class="auth-submit" id="btn-reg">Create Account ↗</button>
+        <button class="btn btn-primary btn-lg btn-full" id="btn-reg">Create Account</button>
       </div>
-
-      <div id="auth-err" class="err-msg"></div>
+      <div id="auth-err" class="err-msg" style="margin-top:.5rem;"></div>
     </div>
   </div>
 </div>
 
-<!-- ── HOME ─────────────────────────────────────────────────────── -->
-<div id="s-home" class="hidden">
-  <div class="topbar">
-    <div class="tb-logo">IMPERIAL<br>MANDATE</div>
-    <div class="tb-right">
-      <span class="tb-user" id="home-uname"></span>
-      <button class="btn-ghost hidden" id="btn-admin">manage history</button>
-      <button class="btn-ghost" id="btn-logout">out</button>
+<!-- ── HOME ─────────────────────────────────────────────────────────── -->
+<div id="s-home" class="page hidden">
+  <nav class="nav">
+    <div class="nav-brand">⚔ Mid or Feed</div>
+    <div class="nav-right">
+      <span class="nav-user" id="home-uname"></span>
+      <button class="btn btn-ghost-nav hidden" id="btn-admin">Manage History</button>
+      <button class="btn btn-ghost-nav" id="btn-logout">Sign Out</button>
     </div>
-  </div>
-  <div class="home-content">
-    <div class="home-hero">
-      <div class="home-hero-left">
-        <div class="home-hero-left-bg">M</div>
-        <div class="home-title">ROLE<span class="home-title-em">DRAFT</span></div>
-        <div class="home-desc">
-          everyone ranks blind<br>
-          the algorithm decides<br>
-          history weights the outcome
-        </div>
+  </nav>
+  <div class="home-body">
+
+    <div class="home-grid">
+      <!-- Start session -->
+      <div class="card home-card">
+        <div class="home-card-title">Start a Session</div>
+        <div class="home-card-desc">Open a new lobby. Your friends can join from the lobby list — no code needed.</div>
+        <button class="btn btn-primary btn-lg btn-full" id="btn-new-session">Open Lobby</button>
       </div>
-      <div class="home-hero-right">
-        <div class="home-action-block">
-          <div class="hab-num">01</div>
-          <button class="hab-cta" id="btn-new-session">Open Session ↗</button>
-          <div class="hab-desc">start a new draft for your group</div>
-        </div>
-        <div class="home-action-block">
-          <div class="hab-num">02</div>
-          <div class="join-row">
-            <input id="join-code" placeholder="CODE" maxlength="4" spellcheck="false" />
-            <button class="btn-join" id="btn-join">Join ↗</button>
-          </div>
-          <div id="home-err" class="err-msg" style="margin-top:.5rem;"></div>
-        </div>
+
+      <!-- Cuckpoints -->
+      <div class="card cuck-card">
+        <div class="cuck-label">Your Cuckpoints</div>
+        <div class="cuck-value" id="home-cuck-display">0</div>
+        <div class="cuck-desc">Earned when you don't get your top choices. Spent to boost your priority.</div>
       </div>
     </div>
-    <div class="home-history-strip">
-      <div class="hhs-label">/ your history</div>
-      <div id="history-display" style="display:flex;gap:0;"></div>
+
+    <!-- Open lobbies -->
+    <div class="card home-card" style="margin-bottom:1.25rem;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;">
+        <div class="home-card-title">Open Lobbies</div>
+        <span class="section-label">live</span>
+      </div>
+      <div class="home-card-desc" style="margin-bottom:0;">Click any lobby to join. Updates automatically.</div>
+      <div class="lobby-list" id="lobby-list">
+        <div class="lobby-empty" id="lobby-empty">No open lobbies right now. Start one above.</div>
+      </div>
+      <div id="home-err" class="err-msg" style="margin-top:.5rem;"></div>
     </div>
+
+    <!-- History -->
+    <div class="card history-card">
+      <div class="history-card-header">
+        <div class="section-label">Your Role History</div>
+      </div>
+      <div class="history-bars" id="history-display"></div>
+    </div>
+
   </div>
 </div>
 
-<!-- ── WAIT ──────────────────────────────────────────────────────── -->
-<div id="s-wait" class="hidden">
-  <div class="topbar">
-    <div class="tb-logo">IMPERIAL<br>MANDATE</div>
-    <div class="tb-right">
-      <button class="btn-ghost" id="btn-leave">leave</button>
+<!-- ── WAIT ──────────────────────────────────────────────────────────── -->
+<div id="s-wait" class="page hidden">
+  <nav class="nav">
+    <div class="nav-brand">⚔ Mid or Feed</div>
+    <div class="nav-right">
+      <button class="btn btn-ghost-nav" id="btn-leave">Leave Lobby</button>
     </div>
-  </div>
-  <div class="wait-main">
-    <div class="wait-billboard">
-      <div class="wb-label">/ session code</div>
-      <div class="wb-code" id="wait-code">----</div>
-      <div class="wb-note">send to your group</div>
+  </nav>
+  <div class="wait-body">
+    <div class="wait-header-block">
+      <div class="wait-lobby-title" id="wait-lobby-name">Lobby</div>
+      <div class="wait-lobby-sub">Waiting for everyone to join. The host starts the draft.</div>
     </div>
-    <div class="wait-lower">
-      <div class="wait-players-col">
-        <div class="wait-section-label">/ in the room</div>
+    <div class="wait-grid">
+      <div class="card wait-players-card">
+        <div class="section-label" style="margin-bottom:.75rem;">Players in Lobby</div>
         <div id="wait-players"></div>
       </div>
-      <div class="wait-controls-col">
+      <div class="card wait-controls-card">
         <div id="wait-host-ctrl" class="hidden">
-          <button class="btn-start" id="btn-start" disabled>Begin Ranking ↗</button>
-          <div class="wait-note" style="margin-top:.75rem;">
-            need 2 or more players<br>to begin the draft
-          </div>
+          <div class="wait-controls-title">You're the host</div>
+          <div class="wait-controls-desc" style="margin-bottom:1rem;">Start the draft when everyone's in. You need at least 2 players.</div>
+          <button class="btn btn-primary btn-lg btn-full" id="btn-start" disabled>Start Draft</button>
         </div>
-        <div id="wait-guest-msg" class="wait-guest-status hidden">
-          <span>waiting for host to begin</span>
+        <div id="wait-guest-msg" class="wait-guest-msg hidden">
+          <div class="pulse-dot"></div>
+          Waiting for the host to start…
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ── RANK ──────────────────────────────────────────────────────── -->
-<div id="s-rank" class="hidden">
-  <div class="topbar">
-    <div class="tb-logo">IMPERIAL<br>MANDATE</div>
-    <div class="tb-right" style="font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);">
-      private · no one sees until all submit
+<!-- ── RANK ──────────────────────────────────────────────────────────── -->
+<div id="s-rank" class="page hidden">
+  <nav class="nav">
+    <div class="nav-brand">⚔ Mid or Feed</div>
+    <div class="nav-right" style="font-size:.75rem;color:var(--text3);">
+      Private — no one sees your ranking until everyone submits
     </div>
-  </div>
-  <div class="rank-eyebar">
-    <span class="rank-eyebar-left">/ drag to reorder</span>
-    <span class="rank-eyebar-right">01 = most wanted &nbsp;·&nbsp; 05 = least</span>
-  </div>
-
-  <div id="rank-list"></div>
-
-  <div class="rank-footer">
-    <div id="rank-submit-wrap">
-      <button class="btn-rank-submit" id="btn-submit-rank">Submit Rankings ↗</button>
+  </nav>
+  <div class="rank-body">
+    <div class="rank-header">
+      <div class="rank-title">Rank Your Roles</div>
+      <div class="rank-subtitle">Drag to reorder. #1 is your most wanted role.</div>
     </div>
-    <div id="rank-submitted-state" class="rank-submitted-note hidden">
-      <span>✓ submitted</span>
-      <span id="rank-wait-count"></span>
+    <div class="rank-info-bar">
+      <span>1 = most wanted · 5 = least wanted</span>
+      <span>Drag to reorder</span>
+    </div>
+    <div class="role-list" id="rank-list"></div>
+    <div class="rank-footer">
+      <div id="rank-submit-wrap">
+        <button class="btn btn-primary btn-lg" id="btn-submit-rank">Submit Rankings</button>
+      </div>
+      <div id="rank-submitted-state" class="rank-submitted-info hidden">
+        <span>✓</span>
+        <span>Submitted</span>
+        <span id="rank-wait-count" style="color:var(--text2);"></span>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- ── RESULTS ────────────────────────────────────────────────────── -->
-<div id="s-results" class="hidden">
-  <div class="topbar">
-    <div class="tb-logo">IMPERIAL<br>MANDATE</div>
-    <div class="tb-right">
-      <button class="btn-ghost" id="btn-results-home">home</button>
+<!-- ── RESULTS ────────────────────────────────────────────────────────── -->
+<div id="s-results" class="page hidden">
+  <nav class="nav">
+    <div class="nav-brand">⚔ Mid or Feed</div>
+    <div class="nav-right">
+      <button class="btn btn-ghost-nav" id="btn-results-home">Home</button>
     </div>
-  </div>
+  </nav>
   <div class="results-body">
-    <div class="results-title-block">
-      <div class="results-pre">/ the</div>
-      <div class="results-verdict">VERDICT<em>.</em></div>
+    <div class="results-header">
+      <div class="results-title">Role Assignments</div>
+      <div class="results-subtitle">The algorithm has spoken. Adjust below if roles got swapped in-game, then lock in.</div>
     </div>
 
-    <div id="results-strips"></div>
+    <div class="result-cards" id="results-strips"></div>
 
     <div id="results-lock-section">
-      <div class="results-adjust-section">
-        <div class="results-adjust-title">/ adjust if roles got swapped in game</div>
+      <div class="adjust-section">
+        <div class="adjust-section-title">Adjust if roles changed in-game</div>
         <div id="adjust-rows"></div>
       </div>
-      <button class="btn-lock" id="btn-lock">LOCK IT IN ↗</button>
+      <button class="btn btn-primary btn-lg btn-full" id="btn-lock" style="margin-top:1rem;">Lock In Results</button>
     </div>
 
     <div id="results-locked-section" class="hidden">
-      <div class="locked-banner">
-        <div class="locked-banner-title">LOCKED<br>IN.</div>
-        <div class="locked-banner-sub">history updated · go play</div>
+      <div class="card locked-card">
+        <div class="locked-title">Locked In</div>
+        <div class="locked-sub">History and cuckpoints have been updated.</div>
+        <div class="locked-actions">
+          <button class="btn btn-gold btn-lg" id="btn-play-again">Play Again</button>
+          <button class="btn btn-secondary" id="btn-go-home-from-locked">Back to Home</button>
+        </div>
       </div>
-      <button class="btn-go-home" id="btn-go-home-from-locked">← back to home</button>
     </div>
 
     <details>
       <summary>
-        <span>/ view all rankings</span>
+        <span>View all rankings</span>
         <span>↓</span>
       </summary>
-      <table class="ranking-table" id="rankings-table"></table>
+      <table class="ranking-table" id="rankings-table" style="border:1px solid var(--border);border-top:none;border-radius:0 0 6px 6px;overflow:hidden;"></table>
     </details>
   </div>
 </div>
 
-<!-- ── ADMIN OVERLAY ─────────────────────────────────────────────── -->
+<!-- ── ADMIN OVERLAY ──────────────────────────────────────────────────── -->
 <div id="s-admin" class="hidden">
   <div class="admin-panel">
     <div class="admin-header">
-      <div class="admin-title">MANAGE HISTORY</div>
+      <div class="admin-title">Manage History</div>
       <button class="admin-close" id="btn-admin-close">✕</button>
     </div>
     <div class="admin-tabs">
       <button class="admin-tab active" data-atab="log">Log Game</button>
       <button class="admin-tab" data-atab="edit">Edit Counts</button>
+      <button class="admin-tab" data-atab="history">Game Log</button>
     </div>
-
     <div id="atab-log" class="admin-content">
-      <div class="admin-note">
-        / assign a role to each player for a past game<br>
-        blank slots are skipped · increments each count by 1
-      </div>
+      <div class="admin-note">Assign a role to each player for a past game. Leave blank to skip. Each assigned slot increments that player's role count by 1.</div>
       <div id="admin-log-rows"></div>
-      <button class="admin-commit-btn" id="btn-admin-log-commit">Commit Game ↗</button>
+      <button class="btn btn-primary btn-full" id="btn-admin-log-commit">Commit Game</button>
       <div id="admin-log-err" class="err-msg"></div>
     </div>
-
     <div id="atab-edit" class="admin-content hidden">
-      <div class="admin-note">
-        / select a player and set their exact role counts
+      <div class="admin-note">Directly edit a player's role play counts.</div>
+      <div class="form-group">
+        <label>Player</label>
+        <select id="admin-edit-player" class="admin-player-sel"></select>
       </div>
-      <select id="admin-edit-player" class="admin-player-sel"></select>
       <div id="admin-edit-counts"></div>
-      <button class="admin-commit-btn" id="btn-admin-save">Save Changes ↗</button>
-      <button class="admin-clear-btn" id="btn-admin-clear">clear all history for this player</button>
+      <button class="btn btn-primary btn-full" id="btn-admin-save">Save Changes</button>
+      <button class="btn btn-danger btn-full" id="btn-admin-clear">Clear All History for This Player</button>
       <div id="admin-edit-err" class="err-msg"></div>
+    </div>
+    <div id="atab-history" class="admin-content hidden">
+      <div class="admin-note">Full game log. Deleting a game reverses the role counts but does not change cuckpoints.</div>
+      <div id="admin-game-list"></div>
     </div>
   </div>
 </div>
@@ -1249,25 +754,25 @@ const app = initializeApp(FB, 'callout-app');
 const db  = getDatabase(app);
 const ROOT = 'callout';
 
-const R      = p     => ref(db, p);
-const fbGet  = p     => get(R(p)).then(s => s.exists() ? s.val() : null);
-const fbSet  = (p,v) => set(R(p), v);
-const fbUpd  = (p,v) => update(R(p), v);
+const R     = p     => ref(db, p);
+const fbGet = p     => get(R(p)).then(s => s.exists() ? s.val() : null);
+const fbSet = (p,v) => set(R(p), v);
+const fbUpd = (p,v) => update(R(p), v);
 
 const ROLES = [
-  { id:'top', label:'TOP LANE',  short:'TOP' },
-  { id:'jgl', label:'JUNGLE',    short:'JGL' },
-  { id:'mid', label:'MID LANE',  short:'MID' },
-  { id:'bot', label:'BOT LANE',  short:'BOT' },
-  { id:'sup', label:'SUPPORT',   short:'SUP' },
+  { id:'top', label:'Top Lane',  short:'TOP' },
+  { id:'jgl', label:'Jungle',    short:'JGL' },
+  { id:'mid', label:'Mid Lane',  short:'MID' },
+  { id:'bot', label:'Bot Lane',  short:'BOT' },
+  { id:'sup', label:'Support',   short:'SUP' },
 ];
 const ROLE_IDS    = ROLES.map(r => r.id);
 const ROLE_LABELS = Object.fromEntries(ROLES.map(r => [r.id, r.label]));
-const ROLE_SHORT  = Object.fromEntries(ROLES.map(r => [r.id, r.short]));
 
 let me = null;
 let sessionId = null;
 let unsubSession = null;
+let unsubLobbies = null;
 let sortable = null;
 
 // ── UTILS ──────────────────────────────────────────────────────────
@@ -1299,6 +804,9 @@ function loadLocal() {
 function stopWatchSession() {
   if (unsubSession) { unsubSession(); unsubSession = null; }
 }
+function stopWatchLobbies() {
+  if (unsubLobbies) { unsubLobbies(); unsubLobbies = null; }
+}
 function esc(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
@@ -1306,15 +814,20 @@ function ordinal(n) {
   const s=['th','st','nd','rd'], v=n%100;
   return n+(s[(v-20)%10]||s[v]||s[0]);
 }
+function lobbyName(hostName) {
+  return `${hostName}'s Lobby`;
+}
+function initials(name) {
+  return (name||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+}
 
 // ── AUTH ───────────────────────────────────────────────────────────
 async function register(displayName, username, password) {
   const uid = username.toLowerCase().replace(/[^a-z0-9_]/g,'').replace(/\s+/g,'_');
-  if (uid.length < 2) throw new Error('Username must be 2+ characters (letters/numbers only)');
+  if (uid.length < 2) throw new Error('Username must be 2+ characters');
   if (password.length < 4) throw new Error('Password must be 4+ characters');
   if (!displayName.trim()) throw new Error('Display name required');
-  const existing = await fbGet(`${ROOT}/users/${uid}`);
-  if (existing) throw new Error('Username taken');
+  if (await fbGet(`${ROOT}/users/${uid}`)) throw new Error('Username taken');
   await fbSet(`${ROOT}/users/${uid}`, { name: displayName.trim(), password });
   return { uid, name: displayName.trim() };
 }
@@ -1336,45 +849,64 @@ async function incrementHistory(uid, role) {
 }
 function renderHistory(hist) {
   const el = document.getElementById('history-display');
+  if (!el) return;
   const max = Math.max(...Object.values(hist || {}), 1);
   el.innerHTML = ROLES.map(r => {
     const cnt = (hist||{})[r.id] || 0;
     const pct = (cnt / max) * 100;
-    return `<div class="hhs-role">
-      <div class="hhs-role-name">${r.short}</div>
-      <div class="hhs-bar-wrap"><div class="hhs-bar-fill" style="width:${pct}%"></div></div>
-      <div class="hhs-role-count">${cnt}</div>
+    return `<div class="history-bar-item">
+      <div class="history-bar-label">${r.short}</div>
+      <div class="history-bar-track">
+        <div class="history-bar-fill" style="height:${Math.max(pct,2)}%"></div>
+      </div>
+      <div class="history-bar-count">${cnt}</div>
     </div>`;
   }).join('');
 }
 
+// ── CUCKPOINTS ─────────────────────────────────────────────────────
+async function getCuckpoints(uid) {
+  return (await fbGet(`${ROOT}/cuckpoints/${uid}`)) || 0;
+}
+async function getAllCuckpoints() {
+  return (await fbGet(`${ROOT}/cuckpoints`)) || {};
+}
+async function settleCuckpoints(uid, rankReceived) {
+  const earned = Math.max(0, rankReceived - 1);
+  const current = await getCuckpoints(uid);
+  const spend = rankReceived <= 2 ? Math.min(current + earned, Math.max(0, 3 - rankReceived)) : 0;
+  const next = Math.max(0, current + earned - spend);
+  await fbSet(`${ROOT}/cuckpoints/${uid}`, next);
+  return { earned, spend, total: next };
+}
+
 // ── SESSION ────────────────────────────────────────────────────────
-async function createSession() {
-  const code = genCode();
-  const existing = await fbGet(`${ROOT}/codes/${code}`);
-  if (existing) return createSession();
+async function createSession(initialPlayers) {
+  let code, attempts = 0;
+  do {
+    code = genCode();
+    attempts++;
+  } while ((await fbGet(`${ROOT}/codes/${code}`)) && attempts < 10);
+
   const newRef = push(R(`${ROOT}/sessions`));
   const sid = newRef.key;
-  const data = {
+  const players = initialPlayers || { [me.uid]: { name: me.name } };
+  await fbSet(`${ROOT}/sessions/${sid}`, {
     code,
     hostUid: me.uid,
+    hostName: me.name,
     status: 'waiting',
     createdAt: Date.now(),
-    players: { [me.uid]: { name: me.name } }
-  };
-  await fbSet(`${ROOT}/sessions/${sid}`, data);
+    players
+  });
   await fbSet(`${ROOT}/codes/${code}`, sid);
   return sid;
 }
-async function joinSession(code) {
-  const clean = code.toUpperCase().trim();
-  const sid = await fbGet(`${ROOT}/codes/${clean}`);
-  if (!sid) throw new Error('Session not found — check the code');
+async function joinSession(sid) {
   const data = await fbGet(`${ROOT}/sessions/${sid}`);
-  if (!data) throw new Error('Session expired');
+  if (!data) throw new Error('Session not found');
   if (data.status !== 'waiting') throw new Error('Session already started');
-  const players = data.players || {};
-  if (Object.keys(players).length >= 5) throw new Error('Session is full (5 players max)');
+  if (Object.keys(data.players||{}).length >= 5) throw new Error('Lobby is full (5/5)');
   await fbSet(`${ROOT}/sessions/${sid}/players/${me.uid}`, { name: me.name });
   return sid;
 }
@@ -1383,7 +915,7 @@ async function leaveSession(sid) {
   if (!sid) return;
   const data = await fbGet(`${ROOT}/sessions/${sid}`);
   if (!data) return;
-  const remaining = Object.keys(data.players || {}).filter(u => u !== me.uid);
+  const remaining = Object.keys(data.players||{}).filter(u => u !== me.uid);
   if (remaining.length === 0) {
     await remove(R(`${ROOT}/sessions/${sid}`));
     await remove(R(`${ROOT}/codes/${data.code}`));
@@ -1391,20 +923,93 @@ async function leaveSession(sid) {
     await remove(R(`${ROOT}/sessions/${sid}/players/${me.uid}`));
     if (data.hostUid === me.uid) {
       await fbSet(`${ROOT}/sessions/${sid}/hostUid`, remaining[0]);
+      const newHostName = (data.players[remaining[0]]||{}).name || remaining[0];
+      await fbSet(`${ROOT}/sessions/${sid}/hostName`, newHostName);
     }
   }
   sessionId = null;
 }
 
+// ── LOBBY WATCHER ──────────────────────────────────────────────────
+function watchLobbies() {
+  stopWatchLobbies();
+  unsubLobbies = onValue(R(`${ROOT}/sessions`), snap => {
+    const sessions = snap.exists() ? snap.val() : {};
+    const now = Date.now();
+    const open = Object.entries(sessions)
+      .filter(([sid, s]) =>
+        s.status === 'waiting' &&
+        (now - (s.createdAt||0)) < 4*60*60*1000 &&
+        sid !== sessionId
+      )
+      .sort((a,b) => (b[1].createdAt||0) - (a[1].createdAt||0));
+    renderLobbies(open);
+  });
+}
+function renderLobbies(open) {
+  const list = document.getElementById('lobby-list');
+  const empty = document.getElementById('lobby-empty');
+  if (!list) return;
+  list.querySelectorAll('.lobby-item').forEach(el => el.remove());
+  if (open.length === 0) {
+    if (empty) empty.classList.remove('hidden');
+    return;
+  }
+  if (empty) empty.classList.add('hidden');
+  open.forEach(([sid, s]) => {
+    const hostName = s.hostName || 'Unknown';
+    const pCount = Object.keys(s.players || {}).length;
+    const item = document.createElement('div');
+    item.className = 'lobby-item';
+    item.innerHTML = `
+      <div class="lobby-dot"></div>
+      <div class="lobby-name">${esc(lobbyName(hostName))}</div>
+      <div class="lobby-count">${pCount}/5 players</div>
+      <button class="btn btn-primary" data-sid="${sid}" style="font-size:.75rem;padding:.35rem .75rem;">Join</button>
+    `;
+    list.appendChild(item);
+  });
+  list.querySelectorAll('[data-sid]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      showErr('home-err','');
+      const sid = btn.dataset.sid;
+      try {
+        sessionId = await joinSession(sid);
+        stopWatchLobbies();
+        watchSession(sessionId);
+        show('s-wait');
+      } catch(e) {
+        showErr('home-err', e.message);
+      }
+    });
+  });
+}
+
+// ── PLAY AGAIN ─────────────────────────────────────────────────────
+async function playAgain() {
+  const data = await fbGet(`${ROOT}/sessions/${sessionId}`);
+  if (!data) return;
+  if (data.nextSession) {
+    stopWatchSession();
+    sessionId = data.nextSession;
+    watchSession(sessionId);
+    return;
+  }
+  const players = data.players || {};
+  const newSid = await createSession(players);
+  await fbSet(`${ROOT}/sessions/${sessionId}/nextSession`, newSid);
+}
+
 // ── ASSIGN ALGORITHM ───────────────────────────────────────────────
-function assignRoles(rankings, history) {
+function assignRoles(rankings, history, cuckpoints) {
   const players = Object.keys(rankings);
-  const roles   = [...ROLE_IDS];
   const HIST_W  = 0.4;
+  const CUCK_W  = 0.3;
   const score   = (uid, role) => {
     const rank = (rankings[uid]||{})[role] || 5;
     const hist = ((history||{})[uid]||{})[role] || 0;
-    return rank + hist * HIST_W;
+    const cuck = (cuckpoints||{})[uid] || 0;
+    return rank + hist * HIST_W - cuck * CUCK_W;
   };
   const assigned    = {};
   const usedRoles   = new Set();
@@ -1413,7 +1018,7 @@ function assignRoles(rankings, history) {
     let best = { score: Infinity, uid: null, role: null };
     for (const uid of players) {
       if (usedPlayers.has(uid)) continue;
-      for (const role of roles) {
+      for (const role of ROLE_IDS) {
         if (usedRoles.has(role)) continue;
         const s = score(uid, role);
         if (s < best.score) best = { score: s, uid, role };
@@ -1437,13 +1042,19 @@ function watchSession(sid) {
   });
 }
 async function handleSessionUpdate(data, sid) {
+  if (data.nextSession) {
+    stopWatchSession();
+    sessionId = data.nextSession;
+    watchSession(sessionId);
+    return;
+  }
   const status = data.status;
   const players = data.players || {};
   const playerCount = Object.keys(players).length;
 
   if (status === 'waiting') {
     if (document.getElementById('s-wait').classList.contains('hidden')) show('s-wait');
-    renderWaitRoom(data, sid);
+    await renderWaitRoom(data, sid);
 
   } else if (status === 'ranking') {
     const myRanking = (data.rankings||{})[me.uid];
@@ -1452,10 +1063,12 @@ async function handleSessionUpdate(data, sid) {
     const submitted = Object.keys(data.rankings||{}).length;
     if (submitted >= playerCount && !data.assignments && data.hostUid === me.uid) {
       const hist = {};
+      const cuckpoints = {};
       for (const uid of Object.keys(players)) {
         hist[uid] = await getHistory(uid);
+        cuckpoints[uid] = await getCuckpoints(uid);
       }
-      const assignments = assignRoles(data.rankings, hist);
+      const assignments = assignRoles(data.rankings, hist, cuckpoints);
       await fbUpd(`${ROOT}/sessions/${sid}`, {
         assignments,
         status: 'results',
@@ -1470,22 +1083,29 @@ async function handleSessionUpdate(data, sid) {
 }
 
 // ── RENDER: WAIT ───────────────────────────────────────────────────
-function renderWaitRoom(data, sid) {
-  document.getElementById('wait-code').textContent = data.code || '----';
+async function renderWaitRoom(data, sid) {
+  const hostName = data.hostName || 'Unknown';
+  document.getElementById('wait-lobby-name').textContent = lobbyName(hostName);
   const players = data.players || {};
   const pArr = Object.entries(players);
-  document.getElementById('wait-players').innerHTML = pArr.map(([uid, p]) => `
-    <div class="wait-player-row">
-      <div class="wp-dot"></div>
-      <div class="wp-name">${esc(p.name)}</div>
-      ${uid===me.uid ? '<span class="wp-tag wp-tag-you">you</span>' : ''}
-      ${uid===data.hostUid ? '<span class="wp-tag wp-tag-host">host</span>' : ''}
-    </div>
-  `).join('');
+  const cucks = await getAllCuckpoints();
+  document.getElementById('wait-players').innerHTML = pArr.map(([uid, p]) => {
+    const cp = cucks[uid] || 0;
+    const cuckBadge = cp > 0 ? `<span class="wait-cuck-badge">${cp} CP</span>` : '';
+    const tags = [];
+    if (uid === me.uid) tags.push('<span class="badge badge-blue">You</span>');
+    if (uid === data.hostUid) tags.push('<span class="badge badge-gold">Host</span>');
+    return `<div class="wait-player-row">
+      <div class="wait-player-avatar">${initials(p.name)}</div>
+      <div class="wait-player-name">${esc(p.name)}</div>
+      ${cuckBadge}
+      ${tags.join('')}
+    </div>`;
+  }).join('');
   const isHost = data.hostUid === me.uid;
   document.getElementById('wait-host-ctrl').classList.toggle('hidden', !isHost);
   document.getElementById('wait-guest-msg').classList.toggle('hidden', isHost);
-  document.getElementById('btn-start').disabled = pArr.length < 2;
+  document.getElementById('btn-start').disabled = pArr.length < 1;
 }
 
 // ── RENDER: RANK ────────────────────────────────────────────────────
@@ -1497,8 +1117,7 @@ function renderRankScreen(data, submitted=false) {
   document.getElementById('rank-submit-wrap').classList.toggle('hidden', submitted);
   document.getElementById('rank-submitted-state').classList.toggle('hidden', !submitted);
   if (submitted) {
-    document.getElementById('rank-wait-count').textContent =
-      `${done} / ${total} submitted`;
+    document.getElementById('rank-wait-count').textContent = `— ${done} / ${total} submitted`;
   }
   if (document.getElementById('rank-list').children.length === 0) buildRankList();
 }
@@ -1506,9 +1125,9 @@ function buildRankList() {
   const list = document.getElementById('rank-list');
   list.innerHTML = ROLES.map((r, i) => `
     <div class="role-card" data-role="${r.id}">
-      <div class="rc-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="rc-rank">${i+1}</div>
       <div class="rc-name">${r.label}</div>
-      <div class="rc-drag"><span></span><span></span><span></span></div>
+      <div class="rc-handle"><span></span><span></span><span></span></div>
     </div>
   `).join('');
   if (sortable) sortable.destroy();
@@ -1521,7 +1140,7 @@ function buildRankList() {
 }
 function updateRankNumbers() {
   document.querySelectorAll('#rank-list .role-card').forEach((card, i) => {
-    card.querySelector('.rc-num').textContent = String(i+1).padStart(2,'0');
+    card.querySelector('.rc-rank').textContent = i+1;
   });
 }
 function getCurrentRanking() {
@@ -1538,42 +1157,51 @@ function renderResults(data, sid, isLocked) {
   const assigned = data.assignments || {};
   const final    = data.finalRoles  || { ...assigned };
   const rankings = data.rankings || {};
+  const cuckChanges = data.cuckChanges || {};
 
-  const strips = document.getElementById('results-strips');
-  strips.innerHTML = Object.entries(final).map(([uid, role], i) => {
-    const p = players[uid] || { name: uid };
-    const myRank = (rankings[uid]||{})[role];
-    const prefText = myRank ? `— ${ordinal(myRank)} choice` : '';
-    const youTag   = uid===me.uid ? '<span class="rs-you">(you)</span>' : '';
-    return `<div class="result-strip" style="animation-delay:${(i*.09).toFixed(2)}s">
-      <div class="rs-role">${ROLE_LABELS[role]||role}</div>
-      <div class="rs-meta">
-        <span class="rs-name">${esc(p.name)}</span>
-        ${prefText ? `<span class="rs-pref">${prefText}</span>` : ''}
-        ${youTag}
-      </div>
-    </div>`;
-  }).join('');
+  document.getElementById('results-strips').innerHTML =
+    Object.entries(final).map(([uid, role], i) => {
+      const p = players[uid] || { name: uid };
+      const myRank = (rankings[uid]||{})[role];
+      const prefText = myRank ? `${ordinal(myRank)} choice` : '';
+      const youTag = uid===me.uid ? '<span class="rc-you-tag">You</span>' : '';
+      let cuckLine = '';
+      if (isLocked && cuckChanges[uid]) {
+        const cc = cuckChanges[uid];
+        const parts = [];
+        if (cc.earned > 0) parts.push(`<span class="cc-gain">+${cc.earned} CP earned</span>`);
+        if (cc.spend > 0)  parts.push(`<span class="cc-spend">${cc.spend} CP spent</span>`);
+        parts.push(`<span class="cc-total">${cc.total} CP total</span>`);
+        cuckLine = `<div class="rc-cuck-changes">${parts.join('<span style="color:var(--border2)"> · </span>')}</div>`;
+      }
+      return `<div class="card result-card" style="animation-delay:${(i*.08).toFixed(2)}s">
+        <div class="rc-role-badge">${ROLE_LABELS[role]||role}</div>
+        <div class="rc-info">
+          <div class="rc-player-name" style="display:flex;align-items:center;gap:.5rem;">${esc(p.name)} ${youTag}</div>
+          ${prefText ? `<div class="rc-pref">${prefText}</div>` : ''}
+          ${cuckLine}
+        </div>
+      </div>`;
+    }).join('');
 
-  const adjustRows = document.getElementById('adjust-rows');
-  adjustRows.innerHTML = Object.entries(final).map(([uid, role]) => {
-    const p = players[uid] || { name: uid };
-    const opts = ROLE_IDS.map(r =>
-      `<option value="${r}" ${r===role?'selected':''}>${ROLE_LABELS[r]}</option>`
-    ).join('');
-    return `<div class="adjust-row">
-      <div class="adjust-name">${esc(p.name)}</div>
-      <span class="adjust-arrow">→</span>
-      <select class="adjust-select" data-uid="${uid}" ${isLocked?'disabled':''}>
-        ${opts}
-      </select>
-    </div>`;
-  }).join('');
+  document.getElementById('adjust-rows').innerHTML =
+    Object.entries(final).map(([uid, role]) => {
+      const p = players[uid] || { name: uid };
+      const opts = ROLE_IDS.map(r =>
+        `<option value="${r}" ${r===role?'selected':''}>${ROLE_LABELS[r]}</option>`
+      ).join('');
+      return `<div class="adjust-row">
+        <div class="adjust-name">${esc(p.name)}</div>
+        <span class="adjust-arrow">→</span>
+        <select class="adjust-select" data-uid="${uid}" ${isLocked?'disabled':''}>
+          ${opts}
+        </select>
+      </div>`;
+    }).join('');
 
   document.getElementById('results-lock-section').classList.toggle('hidden', isLocked);
   document.getElementById('results-locked-section').classList.toggle('hidden', !isLocked);
 
-  const table = document.getElementById('rankings-table');
   const roleHeaders = ROLES.map(r => `<th>${r.short}</th>`).join('');
   const rows = Object.entries(rankings).map(([uid, rk]) => {
     const p = players[uid]||{ name:uid };
@@ -1584,7 +1212,8 @@ function renderResults(data, sid, isLocked) {
     }).join('');
     return `<tr><td><strong>${esc(p.name)}</strong>${uid===me.uid?' (you)':''}</td>${cells}</tr>`;
   }).join('');
-  table.innerHTML = `<tr><th>Player</th>${roleHeaders}</tr>${rows}`;
+  document.getElementById('rankings-table').innerHTML =
+    `<tr><th>Player</th>${roleHeaders}</tr>${rows}`;
 }
 
 // ── HOME ────────────────────────────────────────────────────────────
@@ -1592,18 +1221,19 @@ async function goHome() {
   stopWatchSession();
   sessionId = null;
   document.getElementById('home-uname').textContent = me.name;
-  const hist = await getHistory(me.uid);
+  const [hist, cp] = await Promise.all([getHistory(me.uid), getCuckpoints(me.uid)]);
   renderHistory(hist);
+  const cpEl = document.getElementById('home-cuck-display');
+  if (cpEl) cpEl.textContent = cp;
   initAdmin();
+  watchLobbies();
   show('s-home');
 }
 
-// ── ADMIN (cameron only) ─────────────────────────────────────────────
+// ── ADMIN ─────────────────────────────────────────────────────────────
 function initAdmin() {
-  const btn = document.getElementById('btn-admin');
-  btn.classList.toggle('hidden', me.uid !== 'cameron');
+  document.getElementById('btn-admin').classList.toggle('hidden', me.uid !== 'cameron');
 }
-
 async function getAllUsers() {
   const users = await fbGet(`${ROOT}/users`);
   if (!users) return [];
@@ -1611,16 +1241,14 @@ async function getAllUsers() {
     .map(([uid, d]) => ({ uid, name: d.name }))
     .sort((a,b) => a.name.localeCompare(b.name));
 }
-
 async function openAdmin() {
   document.getElementById('s-admin').classList.remove('hidden');
-  // Reset to log tab
   document.querySelectorAll('.admin-tab').forEach((b,i) => b.classList.toggle('active', i===0));
   document.getElementById('atab-log').classList.remove('hidden');
   document.getElementById('atab-edit').classList.add('hidden');
+  document.getElementById('atab-history').classList.add('hidden');
   await Promise.all([loadAdminLogRows(), loadAdminEditPlayers()]);
 }
-
 async function loadAdminLogRows() {
   const users = await getAllUsers();
   const opts = `<option value="">— skip —</option>` +
@@ -1632,7 +1260,6 @@ async function loadAdminLogRows() {
     </div>
   `).join('');
 }
-
 async function loadAdminEditPlayers() {
   const users = await getAllUsers();
   const sel = document.getElementById('admin-edit-player');
@@ -1641,7 +1268,6 @@ async function loadAdminEditPlayers() {
   ).join('');
   if (users.length > 0) await loadEditCounts(users[0].uid);
 }
-
 async function loadEditCounts(uid) {
   const hist = await getHistory(uid);
   document.getElementById('admin-edit-counts').innerHTML = ROLES.map(r => `
@@ -1651,6 +1277,43 @@ async function loadEditCounts(uid) {
              value="${hist[r.id] || 0}" min="0" />
     </div>
   `).join('');
+}
+async function loadAdminGameHistory() {
+  const games = await fbGet(`${ROOT}/games`);
+  const list = document.getElementById('admin-game-list');
+  if (!games) {
+    list.innerHTML = '<div class="admin-history-empty">No games logged yet.</div>';
+    return;
+  }
+  const entries = Object.entries(games)
+    .sort((a,b) => (b[1].timestamp||0) - (a[1].timestamp||0));
+  list.innerHTML = entries.map(([gid, g]) => {
+    const date = g.timestamp ? new Date(g.timestamp).toLocaleString() : 'Unknown date';
+    const rolePills = Object.entries(g.players||{}).map(([uid, p]) =>
+      `<span class="age-role-pill">${esc(ROLE_LABELS[p.role]||p.role||'?')}: ${esc(p.name||uid)}</span>`
+    ).join('');
+    return `<div class="admin-game-entry" data-gid="${gid}">
+      <div class="age-date">${date}</div>
+      <div class="age-roles">${rolePills || '<span style="color:var(--text3);font-size:.72rem">No data</span>'}</div>
+      <button class="btn btn-danger" style="font-size:.72rem;padding:.25rem .6rem;" data-gid="${gid}">Delete &amp; Reverse Counts</button>
+    </div>`;
+  }).join('');
+  list.querySelectorAll('[data-gid]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const gid = btn.dataset.gid;
+      const g = games[gid];
+      if (!confirm('Delete this game? Role counts will be reversed.')) return;
+      for (const [uid, p] of Object.entries(g.players||{})) {
+        if (!p.role) continue;
+        const cur = await fbGet(`${ROOT}/history/${uid}/${p.role}`);
+        if (cur > 0) await fbSet(`${ROOT}/history/${uid}/${p.role}`, cur - 1);
+      }
+      await remove(R(`${ROOT}/games/${gid}`));
+      toast('Game deleted — counts reversed');
+      await loadAdminGameHistory();
+      renderHistory(await getHistory(me.uid));
+    });
+  });
 }
 
 // ── EVENTS ──────────────────────────────────────────────────────────
@@ -1663,24 +1326,21 @@ document.querySelectorAll('.auth-tab').forEach(btn => {
     showErr('auth-err','');
   });
 });
-
 document.getElementById('btn-login').addEventListener('click', async () => {
   const u = document.getElementById('login-user').value.trim();
   const p = document.getElementById('login-pass').value;
-  if (!u||!p) { showErr('auth-err','fill in both fields'); return; }
+  if (!u||!p) { showErr('auth-err','Please fill in both fields.'); return; }
   try { me = await login(u,p); saveLocal(); await goHome(); }
   catch(e) { showErr('auth-err', e.message); }
 });
-
 document.getElementById('btn-reg').addEventListener('click', async () => {
   const d = document.getElementById('reg-display').value.trim();
   const u = document.getElementById('reg-user').value.trim();
   const p = document.getElementById('reg-pass').value;
-  if (!d||!u||!p) { showErr('auth-err','fill in all fields'); return; }
+  if (!d||!u||!p) { showErr('auth-err','Please fill in all fields.'); return; }
   try { me = await register(d,u,p); saveLocal(); await goHome(); }
   catch(e) { showErr('auth-err', e.message); }
 });
-
 ['login-user','login-pass'].forEach(id => {
   document.getElementById(id).addEventListener('keydown', e => {
     if (e.key==='Enter') document.getElementById('btn-login').click();
@@ -1691,43 +1351,25 @@ document.getElementById('btn-reg').addEventListener('click', async () => {
     if (e.key==='Enter') document.getElementById('btn-reg').click();
   });
 });
-
 document.getElementById('btn-logout').addEventListener('click', () => {
   me = null;
+  stopWatchLobbies();
+  stopWatchSession();
   localStorage.removeItem('mandate_me');
   show('s-auth');
 });
-
 document.getElementById('btn-new-session').addEventListener('click', async () => {
+  stopWatchLobbies();
   try { sessionId = await createSession(); watchSession(sessionId); show('s-wait'); }
   catch(e) { showErr('home-err', e.message); }
 });
-
-document.getElementById('btn-join').addEventListener('click', async () => {
-  const code = document.getElementById('join-code').value.trim();
-  if (!code) { showErr('home-err','enter a code'); return; }
-  try { sessionId = await joinSession(code); watchSession(sessionId); show('s-wait'); }
-  catch(e) { showErr('home-err', e.message); }
-});
-document.getElementById('join-code').addEventListener('keydown', e => {
-  if (e.key==='Enter') document.getElementById('btn-join').click();
-});
-document.getElementById('join-code').addEventListener('input', e => {
-  e.target.value = e.target.value.toUpperCase();
-});
-
 document.getElementById('btn-leave').addEventListener('click', async () => {
-  if (confirm('Leave this session?')) {
-    await leaveSession(sessionId);
-    await goHome();
-  }
+  await leaveSession(sessionId); await goHome();
 });
-
 document.getElementById('btn-start').addEventListener('click', async () => {
   if (!sessionId) return;
   await fbUpd(`${ROOT}/sessions/${sessionId}`, { status: 'ranking' });
 });
-
 document.getElementById('btn-submit-rank').addEventListener('click', async () => {
   if (!sessionId) return;
   const ranking = getCurrentRanking();
@@ -1736,74 +1378,90 @@ document.getElementById('btn-submit-rank').addEventListener('click', async () =>
   document.getElementById('rank-submitted-state').classList.remove('hidden');
   toast('Rankings submitted');
 });
-
 document.getElementById('btn-lock').addEventListener('click', async () => {
   if (!sessionId) return;
-  const selects = document.querySelectorAll('.adjust-select[data-uid]');
   const finalRoles = {};
-  selects.forEach(s => { finalRoles[s.dataset.uid] = s.value; });
+  document.querySelectorAll('.adjust-select[data-uid]').forEach(s => {
+    finalRoles[s.dataset.uid] = s.value;
+  });
   await fbUpd(`${ROOT}/sessions/${sessionId}`, { finalRoles, status: 'locked' });
   const data = await fbGet(`${ROOT}/sessions/${sessionId}`);
-  const players = data ? Object.keys(data.players||{}) : [];
-  for (const uid of players) {
+  const rankings = data?.rankings || {};
+  const players  = data?.players  || {};
+  const cuckChanges = {};
+  const gameRecord = { timestamp: Date.now(), sessionId, players: {} };
+  for (const uid of Object.keys(players)) {
     const role = finalRoles[uid];
-    if (role) await incrementHistory(uid, role);
+    if (!role) continue;
+    await incrementHistory(uid, role);
+    const rank = (rankings[uid]||{})[role] || 3;
+    const cc = await settleCuckpoints(uid, rank);
+    cuckChanges[uid] = cc;
+    gameRecord.players[uid] = { name: players[uid].name, role, rank, cuckEarned: cc.earned, cuckSpent: cc.spend, cuckTotal: cc.total };
   }
-  toast('Locked in. History updated.');
+  await fbSet(`${ROOT}/sessions/${sessionId}/cuckChanges`, cuckChanges);
+  const gameRef = push(R(`${ROOT}/games`));
+  await fbSet(`${ROOT}/games/${gameRef.key}`, gameRecord);
+  toast('Locked in. History and cuckpoints updated.');
 });
-
+document.getElementById('btn-play-again').addEventListener('click', async () => {
+  await playAgain();
+});
 document.getElementById('btn-results-home').addEventListener('click', async () => {
-  await leaveSession(sessionId);
-  await goHome();
+  await leaveSession(sessionId); await goHome();
 });
 document.getElementById('btn-go-home-from-locked').addEventListener('click', async () => {
-  await leaveSession(sessionId);
-  await goHome();
+  await leaveSession(sessionId); await goHome();
 });
-
-// ── ADMIN EVENTS ─────────────────────────────────────────────────────
 document.getElementById('btn-admin').addEventListener('click', openAdmin);
-
 document.getElementById('btn-admin-close').addEventListener('click', () => {
   document.getElementById('s-admin').classList.add('hidden');
 });
-
-// close on backdrop click
-document.getElementById('s-admin').addEventListener('click', (e) => {
-  if (e.target === document.getElementById('s-admin')) {
+document.getElementById('s-admin').addEventListener('click', e => {
+  if (e.target === document.getElementById('s-admin'))
     document.getElementById('s-admin').classList.add('hidden');
-  }
 });
-
 document.querySelectorAll('.admin-tab').forEach(btn => {
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', async () => {
     document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('atab-log').classList.toggle('hidden', btn.dataset.atab !== 'log');
     document.getElementById('atab-edit').classList.toggle('hidden', btn.dataset.atab !== 'edit');
+    document.getElementById('atab-history').classList.toggle('hidden', btn.dataset.atab !== 'history');
+    if (btn.dataset.atab === 'history') await loadAdminGameHistory();
   });
 });
-
-document.getElementById('admin-edit-player').addEventListener('change', async (e) => {
+document.getElementById('admin-edit-player').addEventListener('change', async e => {
   await loadEditCounts(e.target.value);
 });
-
 document.getElementById('btn-admin-log-commit').addEventListener('click', async () => {
-  const rows = document.querySelectorAll('.alr-player');
-  let count = 0;
-  for (const sel of rows) {
-    if (!sel.value) continue;
+  const slots = [...document.querySelectorAll('.alr-player')].filter(s => s.value);
+  if (slots.length === 0) { showErr('admin-log-err','Assign at least one role.'); return; }
+  const users = await getAllUsers();
+  const userMap = Object.fromEntries(users.map(u => [u.uid, u.name]));
+  const gameRecord = { timestamp: Date.now(), source: 'manual', players: {} };
+  for (const sel of slots) {
     await incrementHistory(sel.value, sel.dataset.role);
-    count++;
+    gameRecord.players[sel.value] = { name: userMap[sel.value] || sel.value, role: sel.dataset.role };
   }
-  if (count === 0) { showErr('admin-log-err', 'assign at least one role'); return; }
-  showErr('admin-log-err', '');
-  toast(`Game logged — ${count} role${count !== 1 ? 's' : ''} recorded`);
-  rows.forEach(s => { s.value = ''; });
-  const hist = await getHistory(me.uid);
-  renderHistory(hist);
+  const gameRef = push(R(`${ROOT}/games`));
+  await fbSet(`${ROOT}/games/${gameRef.key}`, gameRecord);
+  showErr('admin-log-err','');
+  toast(`Game logged — ${slots.length} role${slots.length!==1?'s':''} recorded`);
+  document.querySelectorAll('.alr-player').forEach(s => { s.value = ''; });
+  renderHistory(await getHistory(me.uid));
 });
-
+document.getElementById('btn-admin-save').addEventListener('click', async () => {
+  const uid = document.getElementById('admin-edit-player').value;
+  if (!uid) { showErr('admin-edit-err','Select a player.'); return; }
+  for (const input of document.querySelectorAll('.admin-count-input')) {
+    await fbSet(`${ROOT}/history/${uid}/${input.dataset.role}`,
+      Math.max(0, parseInt(input.value)||0));
+  }
+  showErr('admin-edit-err','');
+  toast('History saved');
+  if (uid === me.uid) renderHistory(await getHistory(me.uid));
+});
 document.getElementById('btn-admin-clear').addEventListener('click', async () => {
   const uid = document.getElementById('admin-edit-player').value;
   if (!uid) return;
@@ -1813,22 +1471,6 @@ document.getElementById('btn-admin-clear').addEventListener('click', async () =>
   await loadEditCounts(uid);
   if (uid === me.uid) renderHistory({});
   toast('History cleared');
-});
-
-document.getElementById('btn-admin-save').addEventListener('click', async () => {
-  const uid = document.getElementById('admin-edit-player').value;
-  if (!uid) { showErr('admin-edit-err', 'select a player'); return; }
-  const inputs = document.querySelectorAll('.admin-count-input');
-  for (const input of inputs) {
-    const val = Math.max(0, parseInt(input.value) || 0);
-    await fbSet(`${ROOT}/history/${uid}/${input.dataset.role}`, val);
-  }
-  showErr('admin-edit-err', '');
-  toast('History saved');
-  if (uid === me.uid) {
-    const hist = await getHistory(me.uid);
-    renderHistory(hist);
-  }
 });
 
 // ── BOOT ────────────────────────────────────────────────────────────
