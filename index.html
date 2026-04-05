@@ -211,6 +211,7 @@ label { font-size: .75rem; font-weight: 500; color: var(--text2); display: block
 .cuck-label { font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: .15rem; }
 .cuck-value { font-size: 1.5rem; font-weight: 700; color: var(--gold-l); }
 .cuck-desc { font-size: .75rem; color: #92400e; margin-top: .1rem; }
+.cp-icon { width: 1em; height: 1em; vertical-align: middle; display: inline-block; margin: 0 .1em; position: relative; top: -.05em; }
 
 /* ── WAIT ── */
 #s-wait { background: var(--bg); }
@@ -559,7 +560,7 @@ details[open] summary { border-bottom-left-radius: 0; border-bottom-right-radius
 
       <!-- Cuckpoints -->
       <div class="card cuck-card">
-        <div class="cuck-label">Your Cuckpoints</div>
+        <div class="cuck-label">Your <img src="cuckp.svg" class="cp-icon" alt="CP" style="width:1.1em;height:1.1em;"> Points</div>
         <div class="cuck-value" id="home-cuck-display">0</div>
         <div class="cuck-desc">Earned when you don't get your top choices. Spent to boost your priority.</div>
       </div>
@@ -872,10 +873,11 @@ async function getAllCuckpoints() {
   return (await fbGet(`${ROOT}/cuckpoints`)) || {};
 }
 async function settleCuckpoints(uid, rankReceived) {
-  const earned = Math.max(0, rankReceived - 1);
+  const earned  = Math.max(0, rankReceived - 1);       // 0 for 1st, 1 for 2nd, ... 4 for 5th
   const current = await getCuckpoints(uid);
-  const spend = rankReceived <= 2 ? Math.min(current + earned, Math.max(0, 3 - rankReceived)) : 0;
-  const next = Math.max(0, current + earned - spend);
+  // spend comes from the EXISTING balance, not from newly earned points
+  const spend   = rankReceived <= 2 ? Math.min(current, 3 - rankReceived) : 0;  // 1st → up to 2, 2nd → up to 1
+  const next    = Math.max(0, current + earned - spend);
   await fbSet(`${ROOT}/cuckpoints/${uid}`, next);
   return { earned, spend, total: next };
 }
@@ -1091,7 +1093,8 @@ async function renderWaitRoom(data, sid) {
   const cucks = await getAllCuckpoints();
   document.getElementById('wait-players').innerHTML = pArr.map(([uid, p]) => {
     const cp = cucks[uid] || 0;
-    const cuckBadge = cp > 0 ? `<span class="wait-cuck-badge">${cp} CP</span>` : '';
+    const cpIcon = `<img src="cuckp.svg" class="cp-icon" alt="CP">`;
+    const cuckBadge = cp > 0 ? `<span class="wait-cuck-badge">${cp} ${cpIcon}</span>` : '';
     const tags = [];
     if (uid === me.uid) tags.push('<span class="badge badge-blue">You</span>');
     if (uid === data.hostUid) tags.push('<span class="badge badge-gold">Host</span>');
@@ -1169,9 +1172,10 @@ function renderResults(data, sid, isLocked) {
       if (isLocked && cuckChanges[uid]) {
         const cc = cuckChanges[uid];
         const parts = [];
-        if (cc.earned > 0) parts.push(`<span class="cc-gain">+${cc.earned} CP earned</span>`);
-        if (cc.spend > 0)  parts.push(`<span class="cc-spend">${cc.spend} CP spent</span>`);
-        parts.push(`<span class="cc-total">${cc.total} CP total</span>`);
+        const cpIcon = `<img src="cuckp.svg" class="cp-icon" alt="CP">`;
+        if (cc.earned > 0) parts.push(`<span class="cc-gain">+${cc.earned} ${cpIcon} earned</span>`);
+        if (cc.spend > 0)  parts.push(`<span class="cc-spend">${cc.spend} ${cpIcon} spent</span>`);
+        parts.push(`<span class="cc-total">${cc.total} ${cpIcon} total</span>`);
         cuckLine = `<div class="rc-cuck-changes">${parts.join('<span style="color:var(--border2)"> · </span>')}</div>`;
       }
       return `<div class="card result-card" style="animation-delay:${(i*.08).toFixed(2)}s">
